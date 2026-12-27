@@ -1,3 +1,4 @@
+
 package dev.pulsefx.render;
 
 import dev.pulsefx.feature.Feature;
@@ -115,9 +116,54 @@ public final class VisualEffects {
             }
         }
 
+        updateAttackDistance(mc);
         updateTargetEsp(mc);
         updateChinaHat(mc);
         updateTrails(mc);
+    }
+
+    // ATTACK DISTANCE: кольцо радиусом 3 блока вокруг игрока.
+    // Игроки внутри радиуса дополнительно отмечаются частицами FLAME.
+    private static void updateAttackDistance(MinecraftClient mc) {
+        Feature feature = get("Attack Distance");
+        if (feature == null || !feature.enabled() || tick % 3 != 0) return;
+
+        var self = mc.player;
+        final double radius = 3.0;
+        final int points = 48;
+
+        for (int i = 0; i < points; i++) {
+            double angle = i * Math.PI * 2.0 / points;
+            double x = self.getX() + Math.cos(angle) * radius;
+            double z = self.getZ() + Math.sin(angle) * radius;
+            mc.world.addParticleClient(
+                    ParticleTypes.HAPPY_VILLAGER,
+                    x, self.getY() + 0.08, z,
+                    0.0, 0.012, 0.0
+            );
+        }
+
+        for (var target : mc.world.getPlayers()) {
+            if (target == self || !target.isAlive()
+                    || self.squaredDistanceTo(target) > radius * radius) {
+                continue;
+            }
+
+            double ringRadius = Math.max(0.28, target.getWidth() * 0.62);
+            int flamePoints = 16;
+            for (int i = 0; i < flamePoints; i++) {
+                double angle = i * Math.PI * 2.0 / flamePoints + tick * 0.035;
+                double y = target.getY() + 0.15
+                        + target.getHeight() * ((i % 4) / 4.0);
+                mc.world.addParticleClient(
+                        ParticleTypes.FLAME,
+                        target.getX() + Math.cos(angle) * ringRadius,
+                        y,
+                        target.getZ() + Math.sin(angle) * ringRadius,
+                        0.0, 0.012, 0.0
+                );
+            }
+        }
     }
 
     private static double jumpLifetimeTicks() {
