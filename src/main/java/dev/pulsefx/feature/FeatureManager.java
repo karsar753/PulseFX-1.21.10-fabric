@@ -1,3 +1,4 @@
+
 package dev.pulsefx.feature;
 
 import java.util.*;
@@ -13,6 +14,7 @@ public final class FeatureManager {
 
         add("Target ESP", "Подсветка цели.", "VISUALS");
         add("Attack Particle", "Частицы при атаке.", "VISUALS");
+        add("Attack Distance", "Отображение возможности для удара.", "VISUALS");
         add("Hit Color", "Окрашивает игрока при ударе.", "VISUALS");
         add("World Particle", "Включает снег в мире.", "VISUALS");
         add("China Hat", "Нимб над игроком и друзьями.", "VISUALS");
@@ -23,6 +25,7 @@ public final class FeatureManager {
         add("HUD", "Отображение ника, пинга, FPS, MSK, XYZ.", "HUD");
 
         add("No Fire", "Убирает огонь с экрана.", "RENDER");
+        add("Swap Helper", "Помогает свапать топор для сноса щита.", "RENDER");
 
         add("Jump Circle", "Круг при приземлении.", "VISUALS");
 
