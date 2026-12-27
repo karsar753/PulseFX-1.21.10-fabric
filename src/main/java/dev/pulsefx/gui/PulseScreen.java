@@ -281,7 +281,7 @@ public final class PulseScreen extends Screen {
 
     private boolean hasSettingsPanel(Feature f) {
         return !java.util.Set.of(
-                "No Fire", "Target Info", "Item Cooldown", "Potions List",
+                "No Fire", "Mace Helper", "Attack Distance", "Target Info", "Item Cooldown", "Potions List",
                 "Armor Display", "Hit Color", "Totem Tracker", "Kill Tracker", "Fast EXP", "Zoom",
                 "Item Physics",
                 "Particle Optimizer", "Entity Optimizer", "Weather Optimizer",
@@ -463,9 +463,9 @@ public final class PulseScreen extends Screen {
                     54, 84, 114, 144, 174,
                     204, 234, 264, 294, 324
             };
-            case "No Fire", "Target Info", "Item Cooldown", "Potions List",
+            case "No Fire", "Mace Helper", "Attack Distance", "Target Info", "Item Cooldown", "Potions List",
                                      "Armor Display", "Hit Color", "Totem Tracker", "Kill Tracker", "Fast EXP", "Zoom",
-                    "Particle Optimizer", "Entity Optimizer", "Weather Optimizer",
+                                        "Particle Optimizer", "Entity Optimizer", "Weather Optimizer",
                     "Animation Optimizer", "Smart Optimizer", "Chunk Optimizer",
                     "FPS Optimizer", "Extreme FPS"
                     -> new int[0];
