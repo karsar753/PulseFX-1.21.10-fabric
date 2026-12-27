@@ -12,7 +12,7 @@ import dev.pulsefx.render.PulseColors;
 import dev.pulsefx.friends.FriendsManager;
 import dev.pulsefx.mixin.AutoClickerInvoker;
 import dev.pulsefx.optimization.ExtremeFpsManager;
-import dev.pulsefx.combat.SwapHelper;
+import dev.pulsefx.combat.MaceHelper;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -234,8 +234,8 @@ public final class PulseFXClient implements ClientModInitializer {
                 heldBinds.clear();
             }
 
-            // SWAP HELPER: только переключает предметы; атака остаётся за игроком.
-            SwapHelper.tick(client);
+            // MACE HELPER: только переключает предметы; атаку выполняет игрок.
+            MaceHelper.tick(client);
 
             // EXTREME FPS.
             ExtremeFpsManager.update(client);
