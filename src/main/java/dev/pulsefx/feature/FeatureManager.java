@@ -24,23 +24,23 @@ public final class FeatureManager {
 
         add("HUD", "Отображение ника, пинга, FPS, MSK, XYZ.", "HUD");
 
-        add("No Fire", "Убирает огонь с экрана.", "RENDER");
-        add("Swap Helper", "Помогает свапать топор для сноса щита.", "RENDER");
+        add("No Fire", "Убирает огонь с экрана.", "PVP HELPER");
+        add("Mace Helper", "Помощь в сносе щита при ударе булавой.", "PVP HELPER");
 
         add("Jump Circle", "Круг при приземлении.", "VISUALS");
 
         add("Friends", "Список друзей.", "RENDER");
-        add("Target Info", "Информация о выбранной цели.", "RENDER");
-        add("Item Cooldown", "Перезарядка предметов из инвентаря.", "RENDER");
-        add("Potions List", "Активные эффекты игрока.", "RENDER");
+        add("Target Info", "Информация о выбранной цели.", "PVP HELPER");
+        add("Item Cooldown", "Перезарядка предметов из инвентаря.", "PVP HELPER");
+        add("Potions List", "Активные эффекты игрока.", "PVP HELPER");
         add("Armor Display", "Отдельное окно брони.", "RENDER");
 
         add("View Model", "Настройка положения рук.", "RENDER");
 
         add("Fast EXP", "Ускоренное использование пузырьков опыта.", "RENDER");
         add("Zoom", "Приближение при удержании C.", "RENDER");
-        add("Totem Tracker", "Уведомления о срабатывании тотема у игроков.", "RENDER");
-        add("Kill Tracker", "Отслеживает убийства игроков.", "RENDER");
+        add("Totem Tracker", "Уведомления о срабатывании тотема у игроков.", "PVP HELPER");
+        add("Kill Tracker", "Отслеживает убийства игроков.", "PVP HELPER");
         add("Auto Clicker", "Автоматическое нажатие ЛКМ.", "RENDER");
 
         // OPTIMIZATION
