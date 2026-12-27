@@ -15,11 +15,11 @@ import java.util.UUID;
  * который активно блокирует щитом, и булаву после прекращения блока.
  * Атаку игрок выполняет самостоятельно.
  */
-public final class SwapHelper {
+public final class MaceHelper {
     private static UUID trackedTarget;
     private static boolean targetWasBlocking;
 
-    private SwapHelper() {
+    private MaceHelper() {
     }
 
     public static void tick(MinecraftClient client) {
@@ -55,7 +55,6 @@ public final class SwapHelper {
             targetWasBlocking = true;
             selectSlot(client, axeSlot);
         } else if (targetWasBlocking) {
-            // Щит перестал блокировать.
             selectSlot(client, maceSlot);
             targetWasBlocking = false;
         }
