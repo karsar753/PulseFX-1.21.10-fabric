@@ -6,7 +6,7 @@ import dev.pulsefx.feature.FeatureManager;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.AxeItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.item.Items;
 import net.minecraft.util.hit.EntityHitResult;
 
 import java.util.UUID;
@@ -46,6 +46,7 @@ public final class AxeHelper {
 
         int axeSlot = findAxe(client);
         int swordSlot = findSword(client);
+
         if (axeSlot < 0 || swordSlot < 0) {
             return;
         }
@@ -61,7 +62,8 @@ public final class AxeHelper {
 
     private static int findAxe(MinecraftClient client) {
         for (int slot = 0; slot < 9; slot++) {
-            if (client.player.getInventory().getStack(slot).getItem() instanceof AxeItem) {
+            if (client.player.getInventory().getStack(slot).getItem()
+                    instanceof AxeItem) {
                 return slot;
             }
         }
@@ -70,7 +72,14 @@ public final class AxeHelper {
 
     private static int findSword(MinecraftClient client) {
         for (int slot = 0; slot < 9; slot++) {
-            if (client.player.getInventory().getStack(slot).getItem() instanceof SwordItem) {
+            var item = client.player.getInventory().getStack(slot).getItem();
+
+            if (item == Items.WOODEN_SWORD
+                    || item == Items.STONE_SWORD
+                    || item == Items.IRON_SWORD
+                    || item == Items.GOLDEN_SWORD
+                    || item == Items.DIAMOND_SWORD
+                    || item == Items.NETHERITE_SWORD) {
                 return slot;
             }
         }
