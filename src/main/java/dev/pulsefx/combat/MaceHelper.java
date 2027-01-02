@@ -1,3 +1,4 @@
+
 package dev.pulsefx.combat;
 
 import dev.pulsefx.feature.Feature;
@@ -25,6 +26,12 @@ public final class MaceHelper {
     public static void tick(MinecraftClient client) {
         if (client == null || client.player == null || client.world == null
                 || client.currentScreen != null) {
+            reset();
+            return;
+        }
+
+        Feature axeHelper = FeatureManager.find("Axe Helper").orElse(null);
+        if (axeHelper != null && axeHelper.enabled()) {
             reset();
             return;
         }
