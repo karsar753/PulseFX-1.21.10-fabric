@@ -26,6 +26,7 @@ public final class FeatureManager {
 
         add("No Fire", "Убирает огонь с экрана.", "PVP HELPER");
         add("Mace Helper", "Помощь в сносе щита при ударе булавой.", "PVP HELPER");
+        add("Axe Helper", "Выбирает топор против щита и меч после его сноса.", "PVP HELPER");
 
         add("Jump Circle", "Круг при приземлении.", "VISUALS");
 
