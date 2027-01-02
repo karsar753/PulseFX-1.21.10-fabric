@@ -1,3 +1,4 @@
+
 package dev.pulsefx.gui;
 
 import dev.pulsefx.config.ConfigManager;
@@ -281,7 +282,7 @@ public final class PulseScreen extends Screen {
 
     private boolean hasSettingsPanel(Feature f) {
         return !java.util.Set.of(
-                "No Fire", "Mace Helper", "Attack Distance", "Target Info", "Item Cooldown", "Potions List",
+                "No Fire", "Mace Helper", "Axe Helper", "Attack Distance", "Target Info", "Item Cooldown", "Potions List",
                 "Armor Display", "Hit Color", "Totem Tracker", "Kill Tracker", "Fast EXP", "Zoom",
                 "Item Physics",
                 "Particle Optimizer", "Entity Optimizer", "Weather Optimizer",
@@ -463,7 +464,7 @@ public final class PulseScreen extends Screen {
                     54, 84, 114, 144, 174,
                     204, 234, 264, 294, 324
             };
-            case "No Fire", "Mace Helper", "Attack Distance", "Target Info", "Item Cooldown", "Potions List",
+            case "No Fire", "Mace Helper", "Axe Helper", "Attack Distance", "Target Info", "Item Cooldown", "Potions List",
                                      "Armor Display", "Hit Color", "Totem Tracker", "Kill Tracker", "Fast EXP", "Zoom",
                                         "Particle Optimizer", "Entity Optimizer", "Weather Optimizer",
                     "Animation Optimizer", "Smart Optimizer", "Chunk Optimizer",
@@ -478,11 +479,12 @@ public final class PulseScreen extends Screen {
             case "Target ESP" -> new String[]{"Расстояние", "Призраки"};
             case "Item ESP" -> new String[]{"Размер рамки", "Толщина"};
             case "Trails" -> new String[]{"Длина следа", "Скорость", "Толщина"};
+            
             case "Custom Crosshair" -> new String[]{"Размер", "Толщина", "Промежуток"};
             case "Auto Clicker" -> new String[]{"Интервал (тики)"};
             case "View Model" -> new String[]{
                     "Левая рука — масштаб",
-                                        "Левая рука — X",
+                    "Левая рука — X",
                     "Левая рука — Y",
                     "Левая рука — Z",
                     "Левая рука — поворот",
@@ -491,7 +493,7 @@ public final class PulseScreen extends Screen {
                     "Правая рука — Y",
                     "Правая рука — Z",
                     "Правая рука — поворот"
-                    };
+            };
             case "Attack Particle" -> new String[]{"Разброс", "Скорость частиц", "Кол-во частиц"};
             case "World Particle" -> new String[]{"Расстояние", "Скорость появления", "Кол-во частиц"};
             case "Jump Circle" -> new String[]{"Размер круга", "Скорость частиц", "Время жизни (сек)"};
